@@ -166,7 +166,7 @@ under the bar.
 
 `liquidGlass` automatically uses UIKit's native `UIGlassEffect` when built with
 Xcode 26 and run on iOS 26. It falls back when built with an older Xcode or when
-running on iOS 13–25. Available fallbacks are `.systemUltraThinMaterial`,
+running on iOS 15–25. Available fallbacks are `.systemUltraThinMaterial`,
 `.systemThinMaterial`, `.systemMaterial`, `.systemThickMaterial`, and
 `.solid(UIColor)`. When Reduce Transparency is enabled on an older system, the
 bar uses a solid accessible background instead of blur.
@@ -287,13 +287,34 @@ layout updates suppress animation when Reduce Motion is enabled.
 
 Existing screens must adopt this controller to receive callbacks. This does not
 detect a hinge or assume model-specific folding APIs, and does not add watchOS,
-tvOS or native macOS support. The pod remains iOS 13+ in Swift 5 language mode;
+tvOS or native macOS support. The pod supports iOS 15+ in Swift 5 language mode;
 Swift 6 strict concurrency compatibility has not been validated.
 
 ## Install From Git
 
 ```ruby
-pod 'BaseLibrary', :git => 'https://github.com/NgVuongQuoc/BaseLibrary.git', :tag => '0.4.0'
+pod 'BaseLibrary', :git => 'https://github.com/NgVuongQuoc/BaseLibrary.git', :tag => '0.4.1'
+```
+
+ProgressHUD 13.8.3 declares iOS 13.0. On Xcode 27, add this to your `Podfile`
+or merge it into your existing `post_install` hook before running `pod install`.
+
+```ruby
+post_install do |installer|
+  minimum_ios = Gem::Version.new('15.0')
+
+  installer.pods_project.targets.each do |target|
+    next unless target.name == 'ProgressHUD'
+
+    target.build_configurations.each do |configuration|
+      settings = configuration.build_settings
+      deployment_target = settings['IPHONEOS_DEPLOYMENT_TARGET']
+      if deployment_target && Gem::Version.new(deployment_target) < minimum_ios
+        settings['IPHONEOS_DEPLOYMENT_TARGET'] = minimum_ios.to_s
+      end
+    end
+  end
+end
 ```
 
 ## Release A New Version
@@ -303,8 +324,8 @@ pod 'BaseLibrary', :git => 'https://github.com/NgVuongQuoc/BaseLibrary.git', :ta
 3. Create a matching git tag, for example:
 
 ```sh
-git tag 0.4.0
-git push origin main --tags
+git tag -a 0.4.1 -m 'BaseLibrary 0.4.1'
+git push origin main refs/tags/0.4.1
 ```
 
 Apps can then point to that tag in their `Podfile`.

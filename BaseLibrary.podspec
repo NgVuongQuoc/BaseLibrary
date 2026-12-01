@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'BaseLibrary'
-  s.version          = '0.4.0'
+  s.version          = '0.4.1'
   s.summary          = 'Reusable iOS base utilities with adaptive UIKit and SwiftUI support.'
   s.description      = <<-DESC
 BaseLibrary contains shared UIKit/Foundation helpers, adaptive layout utilities, app constants,
@@ -13,7 +13,7 @@ image/file utilities, and view-controller conveniences for reuse across iPhone a
   s.author           = { 'NgVuongQuoc' => 'vuongquoc2002@gmail.com' }
   s.source           = { :git => 'https://github.com/NgVuongQuoc/BaseLibrary.git', :tag => s.version.to_s }
 
-  s.ios.deployment_target = '13.0'
+  s.ios.deployment_target = '15.0'
   s.swift_version = '5.0'
 
   s.source_files = '{Components,Config,Extensions,Manager}/**/*.swift'

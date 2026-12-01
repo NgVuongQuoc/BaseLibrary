@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 — 2026-12-01
+
+- Set the minimum deployment target to iOS 15.0 so Xcode 27 can build
+  BaseLibrary for apps targeting iOS 17.0.
+- Document the CocoaPods configuration for building ProgressHUD on Xcode 27.
+
 ## 0.4.0 — 2026-10-19
 
 ### Added
